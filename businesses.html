@@ -61,7 +61,15 @@
 
     <section id="roi-calculator" class="roi-panel" aria-labelledby="roi-heading">
       <span class="tag">Interactive example · Your own numbers</span>
-      <h2 id="roi-heading">Business ROI &amp; payback calculator</h2>
+      <h2 id="roi-heading">GTA 6 earnings calculator</h2>
+
+      <div id="roi-mode-switch" class="roi-mode-switch" role="group" aria-label="Calculator mode" hidden>
+        <button class="btn" id="roi-business-button" type="button" aria-pressed="true">Business ROI</button>
+        <button class="btn" id="activity-calculator" type="button" aria-pressed="false">Activity earnings</button>
+      </div>
+
+      <div id="roi-business-mode" class="roi-mode">
+        <h3>Business ROI &amp; payback calculator</h3>
       <p>Try your own figures to see how purchase costs and operating expenses change the payback period. <strong>This is a hypothetical planning tool, not a list of confirmed GTA 6 businesses, prices or earnings.</strong> Use the same kind of real-world measured hour across every input.</p>
       <form id="roi-form" class="roi-form" novalidate>
         <div class="roi-inputs">
@@ -81,6 +89,57 @@
         <div><span>ROI over selected period</span><strong id="roi-percent">20.0%</strong></div>
       </div>
       <p class="roi-explain">Net income = revenue − operating costs. Total investment = purchase + upgrades. ROI = ((net income × hours) − total investment) ÷ total investment × 100. Negative ROI means your example has not yet recovered its initial investment. Zero investment produces no meaningful ROI percentage.</p>
+      </div>
+
+      <div id="roi-activity-mode" class="roi-mode" hidden>
+        <h3>Activity earnings calculator</h3>
+
+        <p>Compare missions and other money-making activities using your own measured payouts, costs and completion times. Include setup, travel and cooldown time when estimating repeatable earnings.</p>
+
+        <form id="activity-form" class="roi-form" novalidate>
+          <div class="roi-inputs">
+            <label>Activity payout <span>(in-game $)</span>
+              <input name="payout" type="number" min="0" max="1000000000000" step="any" value="6000" required>
+            </label>
+
+            <label>Total expenses <span>(in-game $)</span>
+              <input name="expenses" type="number" min="0" max="1000000000000" step="any" value="500" required>
+            </label>
+
+            <label>Total time <span>(real-world minutes)</span>
+              <input name="minutes" type="number" min="0.01" max="1000000" step="any" value="12" required>
+            </label>
+          </div>
+
+          <label class="activity-repeatable">
+            <input name="repeatable" type="checkbox" checked>
+            This activity is repeatable
+          </label>
+
+          <p id="activity-error" class="roi-error" role="alert"></p>
+          <button id="activity-reset" class="btn" type="button">Reset to example</button>
+        </form>
+
+        <div class="roi-results" aria-live="polite" aria-atomic="true">
+          <div>
+            <span>Net profit</span>
+            <strong id="activity-net">$5,500</strong>
+          </div>
+          <div>
+            <span>Estimated hourly profit</span>
+            <strong id="activity-hourly">$27,500</strong>
+          </div>
+        </div>
+
+        <p class="roi-explain">
+          Net profit = payout minus expenses. Estimated hourly profit = net profit divided by total minutes, multiplied by 60. One-time activities do not receive an hourly estimate.
+        </p>
+
+        <p class="roi-explain">
+          <strong>Example only:</strong> These starting figures are hypothetical, not verified GTA 6 payouts.
+        </p>
+      </div>
+
       <p class="roi-explain"><strong>Privacy:</strong> Calculations run in your browser. Entries are not submitted, sent to Loothub or saved.</p>
     </section>
     <div class="cta-box">
@@ -98,5 +157,6 @@
 </div></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abbf75f82e0f44bbbcca2904a73602f3"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="js/roi-example.js" defer></script>
+<script src="js/activity-earnings.js" defer></script>
 </body>
 </html>

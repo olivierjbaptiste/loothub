@@ -181,3 +181,39 @@ footer .dis{max-width:680px;margin:0 auto 10px;font-size:11px;opacity:.8}
 .roi-panel .roi-explain{font-size:13px;line-height:1.65}
 .roi-error{color:var(--bad)!important;font-weight:600;min-height:1em}
 @media(max-width:620px){.roi-panel{padding:17px}.roi-inputs,.roi-results{grid-template-columns:1fr}}
+
+
+/* GTA 6 earnings calculator modes */
+.roi-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 22px;
+}
+
+.roi-mode-switch button[aria-pressed="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.roi-mode-switch[hidden],
+.roi-mode[hidden] {
+  display: none;
+}
+
+.roi-mode > p {
+  color: var(--muted);
+}
+
+.activity-repeatable {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.roi-mode-switch button:focus-visible,
+.activity-repeatable input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
