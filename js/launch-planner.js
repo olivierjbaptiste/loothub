@@ -1,112 +1,285 @@
-/* Loothub GTA 6 launch planner — browser-only, no network/storage outside this device. */
+/* LootHub: browser-based gameplay planner and edition comparison. */
 (function () {
-  'use strict';
-  var KEY = 'loothub.launchPlanner.v1';
-  var platform = document.getElementById('plan-platform');
-  var edition = document.getElementById('plan-edition');
-  var format = document.getElementById('plan-format');
-  if (!platform || !edition || !format) return;
+    "use strict";
 
-  var state = {platform: 'ps5', edition: 'standard', format: 'digital', done: {}};
-  var saveAvailable = true;
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && typeof saved === 'object') {
-      if (['ps5', 'xbox'].includes(saved.platform)) state.platform = saved.platform;
-      if (['standard', 'ultimate'].includes(saved.edition)) state.edition = saved.edition;
-      if (['digital', 'code'].includes(saved.format)) state.format = saved.format;
-      if (saved.done && typeof saved.done === 'object') {
-        Object.keys(saved.done).forEach(function (k) { if (/^[a-z-]{1,40}$/.test(k) && saved.done[k] === true) state.done[k] = true; });
-      }
+    function byId(id) {
+        return document.getElementById(id);
     }
-  } catch (_) { saveAvailable = false; }
-  function save() {
-    if (!saveAvailable) return;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); }
-    catch (_) { saveAvailable = false; document.getElementById('plan-save-note').textContent = 'Storage is unavailable in this browser. Checklist changes will not survive a reload.'; }
-  }
-  var common = [
-    ['platform', 'Confirm your console', 'Rockstar lists PS5 and Xbox Series X|S; there is no announced PC edition.'],
-    ['region', 'Check your account region', 'Make sure your store or download code is compatible with the country of your console account.'],
-    ['budget', 'Confirm the total at checkout', 'The price shown above excludes taxes; verify the local store and any additional charges before buying.'],
-    ['space', 'Check download space and internet access', 'Rockstar says the GTA 6 pre-load requires up to 212 GB depending on your device. Free enough space and confirm reliable internet.'],
-    ['offers', 'Read the offer terms', 'Review the Vintage Vice City Pack and eligible digital GTA+ offer, including any subscription conditions.'],
-    ['launch', 'Plan your first play session', 'Launch is November 19, 2026. Check your local storefront for the precise unlock time.']
-  ];
-  function tasks() {
-    var list = common.slice(0, 3);
-    if (state.format === 'digital') {
-      list.push(['digital', 'Confirm the purchase is in your game library', 'Use the official store for your selected console; do not share account credentials.']);
-      list.push(['preload', 'Pre-load on November 10 if available', state.platform === 'ps5' ? 'Rockstar says PS5 pre-loading starts November 10 at midnight local time.' : 'Rockstar says Xbox Series X|S pre-loading starts November 10 globally at 12 a.m. GMT.']);
-    } else {
-      list.push(['code', 'Collect your code-in-box Standard copy from November 12', 'Rockstar expects code-in-box copies at retailers beginning November 12. The box contains a download code, not a disc; timing varies by retailer.']);
-      list.push(['redeem', 'Redeem the code and start your download', 'Redeem it in the correct account region once you receive it.']);
+
+    function read(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key));
+        } catch (_) {
+            return null;
+        }
     }
-    return list.concat(common.slice(3));
-  }
-  function elem(tag, classname, text) {
-    var e = document.createElement(tag);
-    if (classname) e.className = classname;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function drawTasks() {
-    var list = tasks();
-    var box = document.getElementById('plan-tasks');
-    box.replaceChildren();
-    list.forEach(function (t) {
-      var label = elem('label', 'planner-task');
-      var cb = elem('input'); cb.type = 'checkbox'; cb.checked = !!state.done[t[0]];
-      cb.setAttribute('aria-label', t[1]);
-      cb.addEventListener('change', function () { state.done[t[0]] = cb.checked; save(); drawTasks(); });
-      var copy = elem('span'); copy.appendChild(elem('strong', '', t[1])); copy.appendChild(elem('small', '', t[2]));
-      label.appendChild(cb); label.appendChild(copy); box.appendChild(label);
-    });
-    var n = list.filter(function (t) { return !!state.done[t[0]]; }).length;
-    var percent = Math.round(100 * n / list.length);
-    document.getElementById('plan-progress-text').textContent = n + ' of ' + list.length + ' steps done';
-    document.getElementById('plan-percent').textContent = percent + '%';
-    document.getElementById('plan-progress').style.width = percent + '%';
-    document.getElementById('plan-progressbar').setAttribute('aria-valuenow', String(percent));
-  }
-  function draw() {
-    var warning = document.getElementById('plan-warning');
-    if (state.edition === 'ultimate' && state.format === 'code') {
-      state.format = 'digital';
-      warning.hidden = false;
-      warning.textContent = 'Ultimate Edition is digital only. We changed your format to Digital.';
-    } else { warning.hidden = true; warning.textContent = ''; }
-    platform.value = state.platform;
-    edition.value = state.edition;
-    format.value = state.format;
-    format.querySelector('option[value="code"]').disabled = state.edition === 'ultimate';
-    document.getElementById('plan-price').textContent = state.edition === 'ultimate' ? '$99.99' : '$79.99';
-    var platformName = state.platform === 'ps5' ? 'PS5' : 'Xbox Series X|S';
-    var editionName = state.edition === 'ultimate' ? 'Ultimate' : 'Standard';
-    var formatName = state.format === 'code' ? 'Code-in-box' : 'Digital';
-    document.getElementById('plan-choice').textContent = platformName + ' · ' + editionName + ' · ' + formatName;
-    document.getElementById('plan-format-note').textContent = state.format === 'digital'
-      ? (state.platform === 'ps5' ? 'PS5 digital pre-load: Nov 10, midnight local time.' : 'Xbox digital pre-load: Nov 10, 12 a.m. GMT.')
-      : 'Code-in-box copies start Nov 12; redeem the download code (no disc).';
-    document.getElementById('plan-edition-note').textContent = state.edition === 'ultimate'
-      ? 'Ultimate adds optional in-game extras. The Standard edition can be upgraded later if you prefer to decide after launch.'
-      : 'Standard includes the full game. You can buy the Ultimate Edition upgrade separately later.';
-    var link = document.getElementById('plan-store');
-    link.href = state.platform === 'ps5'
-      ? 'https://store.playstation.com/concept/10000730'
-      : 'https://www.xbox.com/en-us/games/store/grand-theft-auto-vi/9nl3wwnzlzzn';
-    link.textContent = state.platform === 'ps5' ? 'Check PlayStation Store' : 'Check Xbox Store';
-    drawTasks(); save();
-  }
-  [platform, edition, format].forEach(function (select) {
-    select.addEventListener('change', function () {
-      state.platform = platform.value; state.edition = edition.value; state.format = format.value;
-      draw();
-    });
-  });
-  document.getElementById('plan-reset').addEventListener('click', function () {
-    state.done = {}; drawTasks(); save();
-  });
-  if (!saveAvailable) document.getElementById('plan-save-note').textContent = 'Storage is unavailable in this browser. Checklist changes will not survive a reload.';
-  draw();
+
+    function startSession() {
+        var panel = byId("session-panel");
+        if (!panel) return;
+
+        var key = "loothub.sessionPlanner.v1";
+        var mode = byId("session-mode");
+        var length = byId("session-length");
+        var target = byId("session-target");
+        var allowed = ["15", "30", "45", "60", "90", "120", "180", "240"];
+
+        var config = {
+            story: {
+                link: "gameplay.html",
+                label: "Open walkthrough guides",
+                tasks: [
+                    ["Choose a story objective", "Identify the next available mission."],
+                    ["Prepare for the mission", "Review your current save and equipment."],
+                    ["Work toward the objective", "Allow time for travel and retries."],
+                    ["Review story progress", "Record what remains unfinished."],
+                    ["Save and conclude", "Save or verify progress when the game permits."]
+                ]
+            },
+            money: {
+                link: "businesses.html#activity-calculator",
+                label: "Open earnings calculator",
+                tasks: [
+                    ["Record your starting balance", "Use your actual in-game cash."],
+                    ["Choose an available activity", "Set a personal earnings target."],
+                    ["Complete your planned activities", "Record expenses and elapsed time."],
+                    ["Calculate net earnings", "Compare the ending and starting balances."],
+                    ["Save and conclude", "Record your result for next time."]
+                ]
+            },
+            explore: {
+                link: "map.html",
+                label: "Open location directory",
+                tasks: [
+                    ["Select a region", "Choose a manageable area to explore."],
+                    ["Group destinations", "Check the in-game map."],
+                    ["Visit your chosen locations", "Adjust your route as necessary."],
+                    ["Record your visits", "Update the location directory."],
+                    ["Save and conclude", "Note the next area you want to visit."]
+                ]
+            },
+            completion: {
+                link: "checklist.html",
+                label: "Open completion tracker",
+                tasks: [
+                    ["Review outstanding objectives", "Identify what your game still requires."],
+                    ["Choose a completion target", "Focus on one manageable objective."],
+                    ["Work toward your target", "Record your actual game totals."],
+                    ["Update the completion tracker", "Enter confirmed progress."],
+                    ["Save and conclude", "Review remaining objectives."]
+                ]
+            }
+        };
+
+        var stored = read(key);
+
+        if (!stored || typeof stored !== "object") {
+            stored = {};
+        }
+
+        var state = {
+            mode: Object.keys(config).includes(stored.mode) ? stored.mode : "story",
+            length: allowed.includes(stored.length) ? stored.length : "60",
+            plans: {}
+        };
+
+        Object.keys(config).forEach(function (name) {
+            var previous = stored.plans && stored.plans[name];
+            state.plans[name] = {
+                target: previous && typeof previous.target === "string"
+                    ? previous.target.slice(0, 160) : "",
+                done: config[name].tasks.map(function (_, i) {
+                    return !!(previous && Array.isArray(previous.done) &&
+                        previous.done[i] === true);
+                })
+            };
+        });
+
+        function save() {
+            try {
+                localStorage.setItem(key, JSON.stringify(state));
+                byId("session-save-note").textContent =
+                    "Your objectives and checklist progress are saved in this browser.";
+            } catch (_) {
+                byId("session-save-note").textContent =
+                    "Browser storage is unavailable. Progress may be lost after refreshing.";
+            }
+        }
+
+        function drawTime() {
+            var total = Number(state.length);
+            var reserve = Math.min(15, Math.max(5, Math.round(total / 50) * 5));
+
+            byId("session-prep").textContent = reserve + " min";
+            byId("session-play").textContent = (total - reserve * 2) + " min";
+            byId("session-wrap").textContent = reserve + " min";
+        }
+
+        function drawProgress() {
+            var done = state.plans[state.mode].done;
+            var n = done.filter(Boolean).length;
+            var percent = Math.round(n / done.length * 100);
+
+            byId("session-progress-text").textContent =
+                n + " of " + done.length + " steps done";
+
+            byId("session-percent").textContent = percent + "%";
+            byId("session-progress").style.width = percent + "%";
+            byId("session-progressbar")
+                .setAttribute("aria-valuenow", String(percent));
+        }
+
+        function drawTasks() {
+            var current = config[state.mode];
+            var box = byId("session-tasks");
+
+            box.replaceChildren();
+
+            current.tasks.forEach(function (task, index) {
+                var label = document.createElement("label");
+                label.className = "planner-task";
+
+                var cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = state.plans[state.mode].done[index];
+
+                var copy = document.createElement("span");
+                var title = document.createElement("strong");
+                var description = document.createElement("small");
+
+                title.textContent = task[0];
+                description.textContent = task[1];
+
+                copy.appendChild(title);
+                copy.appendChild(description);
+                label.appendChild(cb);
+                label.appendChild(copy);
+                box.appendChild(label);
+
+                cb.addEventListener("change", function () {
+                    state.plans[state.mode].done[index] = cb.checked;
+                    save();
+                    drawProgress();
+                });
+            });
+
+            byId("session-guide").href = current.link;
+            byId("session-guide").textContent = current.label;
+
+            drawProgress();
+        }
+
+        mode.value = state.mode;
+        length.value = state.length;
+        target.value = state.plans[state.mode].target;
+
+        mode.addEventListener("change", function () {
+            state.mode = mode.value;
+            target.value = state.plans[state.mode].target;
+            drawTasks();
+            save();
+        });
+
+        length.addEventListener("change", function () {
+            state.length = length.value;
+            drawTime();
+            save();
+        });
+
+        target.addEventListener("input", function () {
+            state.plans[state.mode].target = target.value;
+            save();
+        });
+
+        byId("session-reset").addEventListener("click", function () {
+            if (!window.confirm("Reset this session checklist?")) return;
+
+            state.plans[state.mode].done =
+                config[state.mode].tasks.map(function () { return false; });
+
+            drawTasks();
+            save();
+        });
+
+        panel.hidden = false;
+
+        drawTime();
+        drawTasks();
+        save();
+    }
+
+    function startBuyer() {
+        var panel = byId("buy-panel");
+        if (!panel) return;
+
+        var key = "loothub.editionSelector.v2";
+        var old = read(key) || read("loothub.launchPlanner.v1") || {};
+
+        var platform = byId("buy-platform");
+        var edition = byId("buy-edition");
+        var format = byId("buy-format");
+
+        platform.value = old.platform === "xbox" ? "xbox" : "ps5";
+        edition.value = old.edition === "ultimate" ? "ultimate" : "standard";
+        format.value = old.format === "code" ? "code" : "digital";
+
+        function draw() {
+            var ultimate = edition.value === "ultimate";
+            var xbox = platform.value === "xbox";
+
+            if (ultimate && format.value === "code") {
+                format.value = "digital";
+            }
+
+            format.querySelector('option[value="code"]').disabled = ultimate;
+
+            var price = ultimate ? "$99.99" : "$79.99";
+            byId("buy-price").textContent = price;
+
+            byId("buy-choice").textContent =
+                (xbox ? "Xbox Series X|S" : "PS5") + " - " +
+                (ultimate ? "Ultimate" : "Standard") + " - " +
+                (format.value === "code" ? "Code in box" : "Digital");
+
+            byId("buy-note").textContent = format.value === "code"
+                ? "Box contains a download code, not a disc."
+                : "Download through your console storefront.";
+
+            var warning = byId("buy-warning");
+            warning.hidden = !ultimate;
+            warning.textContent = ultimate
+                ? "Ultimate Edition is available digitally only."
+                : "";
+
+            var link = byId("buy-store");
+
+            link.href = xbox
+                ? (ultimate
+                    ? "https://www.xbox.com/en-US/games/store/-/9PN8DW2WTFF8"
+                    : "https://www.xbox.com/en-us/games/store/grand-theft-auto-vi/9nl3wwnzlzzn")
+                : "https://store.playstation.com/en-us/concept/10000730/";
+
+            link.textContent = xbox
+                ? "Check Xbox Store"
+                : "Check PlayStation Store";
+
+            try {
+                localStorage.setItem(key, JSON.stringify({
+                    platform: platform.value,
+                    edition: edition.value,
+                    format: format.value
+                }));
+            } catch (_) {}
+        }
+
+        [platform, edition, format].forEach(function (select) {
+            select.addEventListener("change", draw);
+        });
+
+        panel.hidden = false;
+        draw();
+    }
+
+    startSession();
+    startBuyer();
 })();

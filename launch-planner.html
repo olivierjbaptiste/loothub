@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTA 6 Launch Planner: Choose an Edition &amp; Prepare | Loothub</title>
-<meta name="description" content="GTA 6 is out now. Choose a platform and edition with a selector, see an estimated US price, and save a personal setup checklist on your device.">
-<meta property="og:title" content="GTA 6 Launch Planner — Loothub">
-<meta property="og:description" content="Compare editions, understand code-in-box vs digital, and save your personal launch checklist.">
+<title>GTA 6 Playthrough Planner &amp; Session Checklist | Loothub</title>
+<meta name="description" content="Plan GTA 6 story, earnings, exploration and completion sessions with personalized objectives, suggested time allocation and a saved checklist.">
+<meta property="og:title" content="GTA 6 Playthrough Planner">
+<meta property="og:description" content="Organize your next GTA 6 gameplay session and track your personal objectives.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://loothubgg.com/og-image.png">
 <meta property="og:url" content="https://loothubgg.com/launch-planner.html">
@@ -36,116 +36,115 @@
 
 <main class="wrap">
   <article class="article launch-article">
-    <span class="tag">Free planning tool · November 2026</span>
-    <h1>Your GTA 6 launch plan</h1>
-    <p class="lead">GTA 6 is out now. Choose your console and edition, see the practical trade-offs, and build a setup checklist you can actually complete. No account needed.</p>
-    <p class="meta">Information checked against Rockstar's official guidance · Last reviewed November 3, 2026</p>
+    <h1>GTA 6 Playthrough Planner</h1>
+    <p class="lead">Plan your next session around the story, earning money, exploring Leonida or completing outstanding objectives.</p>
+    <p class="meta">Updated December 2026</p>
 
-    <div class="planner-facts" aria-label="Confirmed dates">
-      <div><span>Digital pre-load</span><strong>Nov 10, 2026</strong><small>PS5: midnight local time · Xbox: 12 a.m. GMT. Boxed codes begin Nov 12.</small></div>
-      <div><span>Console launch</span><strong>Nov 19, 2026</strong><small>PS5 · Xbox Series X|S</small></div>
-      <div><span>PC version</span><strong>Not announced</strong><small>Don't buy expecting a PC key</small></div>
+    <section class="planner-panel" id="session-panel" hidden>
+        <h2>Build your gameplay session</h2>
+
+        <div class="planner-controls">
+            <label for="session-mode">Session focus
+                <select id="session-mode">
+                    <option value="story">Story progression</option>
+                    <option value="money">Earn money</option>
+                    <option value="explore">Explore Leonida</option>
+                    <option value="completion">100% completion</option>
+                </select>
+            </label>
+
+            <label for="session-length">Available play time
+                <select id="session-length">
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60" selected>1 hour</option>
+                    <option value="90">1 hour 30 minutes</option>
+                    <option value="120">2 hours</option>
+                    <option value="180">3 hours</option>
+                    <option value="240">4 hours</option>
+                </select>
+            </label>
+        </div>
+
+        <label for="session-target">Your personal objective</label>
+        <input id="session-target" type="text" maxlength="160"
+            placeholder="Example: Complete my next available mission"
+            style="display:block;width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;margin:8px 0 20px">
+
+        <h2>Suggested time allocation</h2>
+
+        <div class="planner-facts" aria-live="polite">
+            <div><span>Preparation</span><strong id="session-prep">5 min</strong><small>Choose your objective and prepare.</small></div>
+            <div><span>Focused gameplay</span><strong id="session-play">50 min</strong><small>Work toward your chosen goal.</small></div>
+            <div><span>Wrap-up</span><strong id="session-wrap">5 min</strong><small>Review progress and save when available.</small></div>
+        </div>
+
+        <p class="planner-info">This is a suggested schedule, not a prediction of mission duration or a running timer. Adjust your objective if a task takes longer than expected.</p>
+
+        <h2>Session checklist</h2>
+
+        <div class="progress-label">
+            <span id="session-progress-text" role="status">0 of 5 steps done</span>
+            <b id="session-percent">0%</b>
+        </div>
+
+        <div class="progress-bar" role="progressbar"
+            aria-label="Session checklist progress"
+            aria-valuemin="0" aria-valuemax="100"
+            aria-valuenow="0" id="session-progressbar">
+            <div class="progress-fill" id="session-progress"></div>
+        </div>
+
+        <div class="planner-tasks" id="session-tasks"></div>
+
+        <div class="planner-links">
+            <a class="cta" id="session-guide" href="gameplay.html">Open related guides</a>
+            <button class="btn planner-reset" type="button" id="session-reset">Reset this checklist</button>
+        </div>
+
+        <p class="planner-privacy" id="session-save-note"></p>
+    </section>
+
+    <noscript>
+        <p>Enable JavaScript to use the interactive planner. You can still use the planning recommendations below.</p>
+    </noscript>
+
+    <h2>Choosing the right objective</h2>
+
+    <h3>Story progression</h3>
+    <p>Select the next available story mission rather than committing to an entire chapter. Allow extra time for travel, retries and mission transitions.</p>
+
+    <h3>Earning money</h3>
+    <p>Set a personal savings target or measure the net earnings from an activity. Use our <a href="businesses.html#activity-calculator">activity earnings calculator</a> to compare your recorded results.</p>
+
+    <h3>Exploration</h3>
+    <p>Choose one region and group nearby destinations instead of repeatedly crossing Leonida. Our <a href="map.html">location directory</a> helps organize your visits.</p>
+
+    <h3>Completion</h3>
+    <p>Identify incomplete objectives using the game's available progress information and record them in our <a href="checklist.html">completion tracker</a>.</p>
+
+    <h2>Example one-hour session</h2>
+    <p>For a 60-minute exploration session, dedicate five minutes to choosing a region, 50 minutes to exploring and five minutes to reviewing and saving your progress. This is an original LootHub planning example, not a measured game requirement.</p>
+
+    <h2>Before starting your next session</h2>
+    <ul>
+        <li>Check your current save and available objectives.</li>
+        <li>Choose a realistic goal based on your available time.</li>
+        <li>Leave enough time to conclude your session safely.</li>
+        <li>Record what remains for your next playthrough.</li>
+    </ul>
+
+    <div class="cta-box">
+        <p>Haven't purchased the game yet? Compare the available editions, delivery formats and optional extras.</p>
+        <a class="cta" href="preorder.html">GTA 6 editions and buying guide</a>
     </div>
-
-    <section class="planner-panel" aria-labelledby="choose-heading">
-      <h2 id="choose-heading">1. Build your plan</h2>
-      <p>Select what you intend to purchase. Your choices affect the instructions below; they do not place an order.</p>
-      <div class="planner-controls">
-        <label for="plan-platform">Console
-          <select id="plan-platform">
-            <option value="ps5">PlayStation 5 / PS5 Pro</option>
-            <option value="xbox">Xbox Series X|S</option>
-          </select>
-        </label>
-        <label for="plan-edition">Edition
-          <select id="plan-edition">
-            <option value="standard">Standard edition</option>
-            <option value="ultimate">Ultimate edition</option>
-          </select>
-        </label>
-        <label for="plan-format">Delivery format
-          <select id="plan-format">
-            <option value="digital">Digital purchase</option>
-            <option value="code">Code in a physical box (Standard only)</option>
-          </select>
-        </label>
-      </div>
-      <div class="planner-summary" aria-live="polite">
-        <div>
-          <span class="planner-kicker">US listed base price</span>
-          <strong id="plan-price">$79.99</strong>
-          <small>Before tax or discounts. Verify your own store's price.</small>
-        </div>
-        <div>
-          <span class="planner-kicker">Your selection</span>
-          <strong class="planner-choice" id="plan-choice">PS5 · Standard · Digital</strong>
-          <small id="plan-format-note">PS5: Nov 10 midnight local · Xbox: Nov 10 at 12 a.m. GMT.</small>
-        </div>
-      </div>
-      <p class="planner-info" id="plan-edition-note">Standard includes the full single-player game. The Ultimate upgrade can also be purchased later.</p>
-      <p id="plan-warning" class="planner-warning" role="status" hidden></p>
-      <div class="planner-links">
-        <a class="cta" id="plan-store" href="https://store.playstation.com/concept/10000730" target="_blank" rel="noopener">Check your official store</a>
-        <a href="preorder.html">Read the full editions comparison</a>
-      </div>
-    </section>
-
-    <section class="planner-panel" aria-labelledby="check-heading">
-      <h2 id="check-heading">2. Your launch checklist</h2>
-      <p>The steps change depending on your format. Check each task off as you finish it; progress is stored only in this browser.</p>
-      <div class="progress-label"><span id="plan-progress-text" role="status">0 of 0 steps done</span><b id="plan-percent">0%</b></div>
-      <div class="progress-bar" role="progressbar" aria-label="Launch preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="plan-progressbar"><div class="progress-fill" id="plan-progress"></div></div>
-      <div class="planner-tasks" id="plan-tasks">
-        <p>Loading your checklist…</p>
-      </div>
-      <button class="btn planner-reset" type="button" id="plan-reset">Reset checked steps</button>
-      <p class="planner-privacy" id="plan-save-note">Your selections and checked steps stay on this device. Nothing is sent to Loothub.</p>
-    </section>
-
-    <section aria-labelledby="compare-heading">
-      <h2 id="compare-heading">3. Which version makes sense?</h2>
-      <p>There isn't one right edition for every buyer. The question is whether you want the extra in-game content now, or prefer to start with the base game and decide later.</p>
-      <div class="planner-compare">
-        <div class="planner-compare-card">
-          <h3>Standard edition</h3>
-          <p class="planner-cost">$79.99 <small>US listed price</small></p>
-          <p>Best fit when you mainly want the story and don't need the extra Ultimate items. Available digitally or as a <strong>code in a box, not a disc</strong>. You can purchase the Ultimate upgrade later.</p>
-        </div>
-        <div class="planner-compare-card">
-          <h3>Ultimate edition</h3>
-          <p class="planner-cost">$99.99 <small>US listed price</small></p>
-          <p>Costs $20 more at the listed US prices and adds an assortment of in-game vehicles, clothing, weapons and locations. Digital only. Check the <a href="https://www.rockstargames.com/VI/editions" target="_blank" rel="noopener">official item list</a> before deciding if it's worth it.</p>
-        </div>
-      </div>
-      <h2>Five things to know before paying</h2>
-      <ol>
-        <li><strong>Pick the correct console family.</strong> Rockstar has announced PS5 and Xbox Series X|S versions, not a PC or older-generation version.</li>
-        <li><strong>Physical doesn't mean disc.</strong> The physical Standard package contains a download code, so you'll need to redeem it and download the game.</li>
-        <li><strong>Digital pre-loading ran from November 10.</strong> PS5 pre-load started at midnight local time; Xbox Series X|S pre-load started globally at 12 a.m. GMT. Code-in-box copies arrived from November 12, and download after the code is redeemed.</li>
-        <li><strong>Free up space before pre-loading.</strong> Rockstar says the download needs up to 212 GB of available storage depending on your device.</li>
-        <li><strong>Check your account's region.</strong> Rockstar advises matching a digital download code to the region of your platform account, particularly on PlayStation.</li>
-        <li><strong>Check purchase bonuses carefully.</strong> Rockstar advertises the Vintage Vice City Pack for qualifying purchases before November 20 and a GTA+ month for eligible digital buyers. Review the offer terms in your region.</li>
-      </ol>
-    </section>
-
-    <section class="planner-sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Official sources and accuracy notes</h2>
-      <p>Edition contents, platform availability and purchase terms can change. We use Rockstar's own published information for the facts above and clearly separate that from our practical planning recommendations.</p>
-      <ul>
-        <li><a href="https://support.rockstargames.com/articles/7nPqOA2uCbpEQHXx7KVrYd/grand-theft-auto-vi-pre-load-faq" target="_blank" rel="noopener">Rockstar Support: November 10 pre-load times and 212 GB space requirement</a></li>
-        <li><a href="https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions" target="_blank" rel="noopener">Rockstar Support: platforms, editions, code-in-box and pre-load</a></li>
-        <li><a href="https://www.rockstargames.com/newswire/article/5171972o3ak5oa/pre-order-grand-theft-auto-vi-on-june-25" target="_blank" rel="noopener">Rockstar Newswire: pre-order announcements</a></li>
-        <li><a href="https://www.rockstargames.com/VI/editions" target="_blank" rel="noopener">Rockstar: official edition contents</a></li>
-        <li><a href="https://store.rockstargames.com/game/buy-gta-vi" target="_blank" rel="noopener">Rockstar Store: current purchase options</a></li>
-      </ul>
-      <p><small>This is an independent planning tool, not a retailer or official Rockstar service. It never asks for your password, payment details or game account.</small></p>
-    </section>
-  </article>
+</article>
 </main>
 <footer><div class="wrap">
   <p class="dis">Loothub is an unofficial fan-made site. Not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.
   "Grand Theft Auto", "GTA" and all related names are trademarks of their respective owners. All game information is drawn from official Rockstar announcements and reputable reporting; where something is unconfirmed we say so.</p>
-  <p style="margin-bottom:10px"><a href="about.html">About</a> &middot; <a href="guides.html">Guides</a> &middot; <a href="money-guide.html">Money</a> &middot; <a href="launch-planner.html">Launch Planner</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="terms.html">Terms</a></p>
+  <p style="margin-bottom:10px"><a href="about.html">About</a> &middot; <a href="guides.html">Guides</a> &middot; <a href="money-guide.html">Money</a> &middot; <a href="launch-planner.html">Playthrough Planner</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="terms.html">Terms</a></p>
   <p>&copy; 2026 Loothub &mdash; fan-made GTA 6 guides.</p>
 </div></footer>
 
